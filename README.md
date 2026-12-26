@@ -32,8 +32,8 @@ You need [uv](https://github.com/astral-sh/uv).
    `@latest` matters: without it, `uvx` can keep running an old cached release.
 
 2. Edit the file. Its comments describe every setting and how to copy the cookie from the browser.
-   It holds live credentials, so keep it private. When Argo CD rejects the cookie, the server looks
-   for a newer one in Chrome on this computer.
+   It holds live credentials, so let only your user read it (`chmod 600`). When Argo CD rejects the
+   cookie, the server looks for a newer one in Chrome on this computer.
 
 3. Add the server to your MCP client and restart the client:
 
@@ -52,8 +52,10 @@ You need [uv](https://github.com/astral-sh/uv).
 ```bash
 uv sync --extra dev
 uv run pytest -q
-uv run python smoke_test.py  # calls every configured Argo CD instance
 ```
+
+`uv run python smoke_test.py` tries the server with your real config. It sends read requests to every
+configured Argo CD instance.
 
 Releases are described in [RELEASING.md](https://github.com/lukleh/mcp-read-only-argocd/blob/main/RELEASING.md).
 
