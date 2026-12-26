@@ -14,7 +14,7 @@ workflow (trusted publisher), so there is no token to store.
    uv run python smoke_test.py  # optional, needs working connections
    ```
 
-4. Commit these files on `main`, then tag and push.
+4. Commit these files on `main`, then tag and push. Never commit a session token.
 
    ```bash
    git tag vX.Y.Z
