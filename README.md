@@ -54,8 +54,8 @@ uv sync --extra dev
 uv run pytest -q
 ```
 
-`uv run python smoke_test.py` tries the server with your real config. It sends read requests to every
-configured Argo CD instance.
+`uv run python smoke_test.py` checks the connection and API access with your real config. It sends
+read requests to every configured Argo CD instance, but it does not test the MCP tools.
 
 Releases are described in [RELEASING.md](https://github.com/lukleh/mcp-read-only-argocd/blob/main/RELEASING.md).
 
