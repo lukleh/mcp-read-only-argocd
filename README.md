@@ -4,9 +4,17 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 
-An MCP (Model Context Protocol) server that gives read-only access to one or more Argo CD
-instances: applications with their resources and logs, projects, clusters and repositories. It only
-sends GET requests.
+Lets an AI assistant such as Claude Code or Codex look at your Argo CD, without being able to change
+anything. It is an MCP (Model Context Protocol) server for one or more Argo CD instances.
+
+Ask, for example:
+
+- "Which applications in production are out of sync or unhealthy?"
+- "Show the logs of the failing pod in `my-app`."
+- "Which resources does `my-app` manage, and what differs from Git?"
+
+It can read applications with their resources, differences and logs, and also projects, clusters and
+repositories. It only sends GET requests.
 
 It signs in with the `argocd.token` cookie of your browser session, so it works with SSO, needs no
 API token, and has the same permissions as you have in the web UI.
@@ -47,7 +55,7 @@ uv run pytest -q
 uv run python smoke_test.py  # calls every configured Argo CD instance
 ```
 
-Releases are described in [RELEASING.md](RELEASING.md).
+Releases are described in [RELEASING.md](https://github.com/lukleh/mcp-read-only-argocd/blob/main/RELEASING.md).
 
 ## License
 
