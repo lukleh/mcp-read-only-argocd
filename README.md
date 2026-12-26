@@ -24,7 +24,8 @@ You need [uv](https://github.com/astral-sh/uv).
    `@latest` matters: without it, `uvx` can keep running an old cached release.
 
 2. Edit the file. Its comments describe every setting and how to copy the cookie from the browser.
-   It holds live credentials, so keep it private.
+   It holds live credentials, so keep it private. When Argo CD rejects the cookie, the server looks
+   for a newer one in Chrome on this computer.
 
 3. Add the server to your MCP client and restart the client:
 
@@ -36,16 +37,7 @@ You need [uv](https://github.com/astral-sh/uv).
    codex mcp add mcp-read-only-argocd -- uvx mcp-read-only-argocd@latest
    ```
 
-`uvx mcp-read-only-argocd@latest --help` lists the other options. `MCP_READ_ONLY_ARGOCD_CONFIG_DIR`
-and `MCP_READ_ONLY_ARGOCD_CACHE_DIR` change the directories as well.
-
-## How the session is kept alive
-
-- When Argo CD sends a new cookie, the server writes it back to `connections.yaml`.
-- When Argo CD rejects the cookie (HTTP 401), the server tries once more with the cookie from
-  Chrome on this computer (`Profile 1`, if it exists), and saves it if it works. If that fails too, sign in to
-  Argo CD again and paste the new cookie.
-- Edits to `connections.yaml` apply to the next tool call, without a restart.
+`uvx mcp-read-only-argocd@latest --help` lists the other options.
 
 ## Development
 

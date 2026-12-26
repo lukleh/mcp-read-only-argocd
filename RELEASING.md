@@ -15,7 +15,7 @@ workflow (trusted publisher), so there is no token to store.
    uv run python smoke_test.py  # optional, needs working connections
    ```
 
-4. Commit on `main`, then tag and push. The workflow fails if the tag and `pyproject.toml` differ.
+4. Commit on `main`, then tag and push.
 
    ```bash
    git tag vX.Y.Z
